@@ -1,0 +1,18 @@
+# ambiente virtual
+.venv/
+
+# arquivos compilados do Python
+__pycache__/
+*.pyc
+
+# segredos (não há neste projeto, mas fica o hábito)
+.env
+
+# configurações do editor
+.vscode/
+
+# dados gerados pelo jogo (se fizer o extra de recordes)
+recordes.json
+
+dado.py
+idade.py
