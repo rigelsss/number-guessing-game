@@ -1,37 +1,33 @@
 import random
 
-
-dificuldades = {
+DIFICULDADES = {
     "1": {"nome": "Fácil", "chances": 10},
     "2": {"nome": "Médio", "chances": 5},
     "3": {"nome": "Difícil", "chances": 3}
 }
 
 
-print("Bem-vindo ao Number Guessing Game!")
-print("Estou pensando em um número entre 1 e 100.")
-print("Escolha a dificuldade e tente adivinhar antes que suas chances acabem.")
-print()
+def mostrar_boas_vindas():
+    print("Bem-vindo ao Number Guessing Game!")
+    print("Estou pensando em um número entre 1 e 100.")
+    print("Escolha a dificuldade e tente adivinhar antes que suas chances acabem.")
+    print()
+    return
 
-for opcao, nivel in dificuldades.items():
-    print(f"{opcao} - {nivel['nome']} ({nivel['chances']} chances)")
+def escolher_dificuldade(dificuldades: dict):
+    for opcao, nivel in dificuldades.items():
+        print(f"{opcao} - {nivel['nome']} ({nivel['chances']} chances)")
+    
+    while True:
+        escolha = input("Escolha a dificuldade (1, 2 ou 3): ")
+        if escolha in dificuldades:
+            chances = dificuldades[escolha]["chances"]
+            print(f"Você escolheu {dificuldades[escolha]['nome']} com {chances} chances.")
+            return chances
+        else:
+            print("Opção inválida. Escolha 1, 2 ou 3.")
 
-
-while True:
-    escolha = input("Escolha a dificuldade (1, 2 ou 3): ")
-    if escolha in dificuldades:
-        chances = dificuldades[escolha]["chances"]
-        print(f"Você escolheu {dificuldades[escolha]['nome']} com {chances} chances.")
-        break
-    else:
-        print("Opção inválida. Escolha 1, 2 ou 3.")
-        
-numero_secreto = random.randint(1, 100)
-print(f"[teste] número secreto: {numero_secreto}")
-acertou = False
-tentativas = 0
-
-while tentativas < chances:
+def pedir_palpite():
     while True:
         try:
             palpite = int(input("Seu palpite: "))
@@ -44,18 +40,36 @@ while tentativas < chances:
             print("Palpite inválido: digite um número entre 1 e 100.")
             continue
         
-        break    
+        break  
+              
+    return palpite
+        
+def jogar(chances: int):
+    acertou = False
+    tentativas = 0
+    
+    numero_secreto = random.randint(1, 100)
+    
+    while tentativas < chances and not acertou:
+        palpite = pedir_palpite()
+        tentativas += 1
 
-    tentativas += 1
-    if palpite < numero_secreto:
-        print(f"O número é maior que {palpite}.")
-    elif palpite > numero_secreto:
-        print(f"O número é menor que {palpite}.")
-    else:
-        print(f"Parabéns! Você acertou em {tentativas} tentativas.")
-        acertou = True
-        break
+        if palpite < numero_secreto:
+            print(f"O número é maior que {palpite}.")
+        elif palpite > numero_secreto:
+            print(f"O número é menor que {palpite}.")
+        else:
+            print(f"Parabéns! Você acertou em {tentativas} tentativas.")
+            acertou = True
+            
+    if not acertou:
+        print(f"Suas chances acabaram. O número era {numero_secreto}.")
 
-
-if not acertou:
-    print(f"Suas chances acabaram. O número era {numero_secreto}.")
+def main():
+    mostrar_boas_vindas()
+    chances = escolher_dificuldade(DIFICULDADES)
+    jogar(chances)
+    
+    
+if __name__ == "__main__":
+    main()
