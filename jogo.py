@@ -1,5 +1,5 @@
 import random
-import sys
+
 
 dificuldades = {
     "1": {"nome": "Fácil", "chances": 10},
@@ -16,30 +16,36 @@ print()
 for opcao, nivel in dificuldades.items():
     print(f"{opcao} - {nivel['nome']} ({nivel['chances']} chances)")
 
-dificuldade = input("Escolha a dificuldade: ")
 
-if dificuldade in dificuldades:
-    nivel_escolhido = dificuldades[dificuldade]
-    chances = nivel_escolhido["chances"]
-    
-    print(f"Você escolheu: {nivel_escolhido['nome']}. Você tem {chances} chances.")
-else:
-    print("Opção inválida. Encerrando o jogo.")
-    sys.exit(1)
-    
-
+while True:
+    escolha = input("Escolha a dificuldade (1, 2 ou 3): ")
+    if escolha in dificuldades:
+        chances = dificuldades[escolha]["chances"]
+        print(f"Você escolheu {dificuldades[escolha]['nome']} com {chances} chances.")
+        break
+    else:
+        print("Opção inválida. Escolha 1, 2 ou 3.")
+        
 numero_secreto = random.randint(1, 100)
 print(f"[teste] número secreto: {numero_secreto}")
 acertou = False
 tentativas = 0
 
 while tentativas < chances:
-    try:
-        palpite = int(input("Seu palpite: "))
-    except ValueError:
-        print("Por favor, insira um número válido.")
-        sys.exit(1)
-    
+    while True:
+        try:
+            palpite = int(input("Seu palpite: "))
+        
+        except ValueError:
+            print("Palpite inválido: digite um número entre 1 e 100.")
+            continue
+        
+        if palpite < 1 or palpite > 100:
+            print("Palpite inválido: digite um número entre 1 e 100.")
+            continue
+        
+        break    
+
     tentativas += 1
     if palpite < numero_secreto:
         print(f"O número é maior que {palpite}.")
