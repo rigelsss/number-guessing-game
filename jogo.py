@@ -14,6 +14,7 @@ def mostrar_boas_vindas():
     print()
     return
 
+
 def escolher_dificuldade(dificuldades: dict):
     for opcao, nivel in dificuldades.items():
         print(f"{opcao} - {nivel['nome']} ({nivel['chances']} chances)")
@@ -26,6 +27,7 @@ def escolher_dificuldade(dificuldades: dict):
             return chances
         else:
             print("Opção inválida. Escolha 1, 2 ou 3.")
+
 
 def pedir_palpite():
     while True:
@@ -43,6 +45,7 @@ def pedir_palpite():
         break  
               
     return palpite
+        
         
 def jogar(chances: int):
     acertou = False
@@ -64,6 +67,8 @@ def jogar(chances: int):
             
     if not acertou:
         print(f"Suas chances acabaram. O número era {numero_secreto}.")
+
+
 
 def main():
     mostrar_boas_vindas()
