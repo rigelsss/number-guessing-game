@@ -72,9 +72,8 @@ Escolha a dificuldade e tente adivinhar antes que suas chances acabem.
 1 - Fácil (10 chances)
 2 - Médio (5 chances)
 3 - Difícil (3 chances)
-Escolha a dificuldade: 2
-Você escolheu: Médio. Você tem 5 chances.
-
+Escolha a dificuldade (1, 2 ou 3): 2
+Você escolheu Médio com 5 chances.
 Seu palpite: 50
 O número é menor que 50.
 Seu palpite: 25
