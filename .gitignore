@@ -13,6 +13,3 @@ __pycache__/
 
 # dados gerados pelo jogo (se fizer o extra de recordes)
 recordes.json
-
-dado.py
-idade.py

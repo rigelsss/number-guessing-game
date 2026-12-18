@@ -28,7 +28,7 @@ Jogo de adivinhação no terminal, feito em Python. O computador sorteia um núm
 1. Clone o repositório e entre na pasta:
 
    ```bash
-   git clone <URL-DO-REPOSITÓRIO>
+   git clone https://github.com/rigelsss/number-guessing-game
    cd number-guessing-game
    ```
 

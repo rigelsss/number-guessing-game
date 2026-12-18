@@ -12,10 +12,10 @@ def mostrar_boas_vindas():
     print("Estou pensando em um número entre 1 e 100.")
     print("Escolha a dificuldade e tente adivinhar antes que suas chances acabem.")
     print()
-    return
+    
 
 
-def escolher_dificuldade(dificuldades: dict):
+def escolher_dificuldade(dificuldades: dict) -> int:
     for opcao, nivel in dificuldades.items():
         print(f"{opcao} - {nivel['nome']} ({nivel['chances']} chances)")
     
@@ -29,7 +29,7 @@ def escolher_dificuldade(dificuldades: dict):
             print("Opção inválida. Escolha 1, 2 ou 3.")
 
 
-def pedir_palpite():
+def pedir_palpite() -> int:
     while True:
         try:
             palpite = int(input("Seu palpite: "))
@@ -61,13 +61,15 @@ def jogar(chances: int):
             print(f"O número é maior que {palpite}.")
         elif palpite > numero_secreto:
             print(f"O número é menor que {palpite}.")
-        else:
-            print(f"Parabéns! Você acertou em {tentativas} tentativas.")
+        elif palpite == numero_secreto:
             acertou = True
+            if tentativas == 1:
+                print(f"Parabéns! Você acertou em {tentativas} tentativa.")
+            else:
+                print(f"Parabéns! Você acertou em {tentativas} tentativas.")
             
     if not acertou:
         print(f"Suas chances acabaram. O número era {numero_secreto}.")
-
 
 
 def main():
